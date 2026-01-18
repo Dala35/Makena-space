@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makena Space | Excelência Gastronómica e Formação</title>
+    <!-- Tailwind CSS para estilização rápida e moderna -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            /* --- ÁREA DE EDIÇÃO DE CORES (Tema Lilás e Roxo) --- */
+            
+            /* Cor Principal (Fundo, Botões Fortes, Cabeçalho) - Roxo Profundo/Ameixa */
+            --brand-primary: #4a0e4e; 
+            
+            /* Cor Secundária (Hover, Detalhes suaves) - Roxo Médio */
+            --brand-secondary: #7b1fa2;
+
+            /* Cor de Destaque (Texto, Ícones, Bordas) - Lilás Vibrante */
+            --brand-accent: #d8b4fe;
+
+            /* Cor de Fundo Suave (Seções claras) - Lavanda muito pálido */
+            --bg-light: #fbf5ff;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Classes Utilitárias baseadas nas Variáveis */
+        .bg-primary { background-color: var(--brand-primary); }
+        .bg-secondary { background-color: var(--brand-secondary); }
+        .text-primary { color: var(--brand-primary); }
+        
+        .text-accent { color: var(--brand-accent); }
+        .bg-accent { background-color: var(--brand-accent); }
+        .border-accent { border-color: var(--brand-accent); }
+        
+        .bg-light { background-color: var(--bg-light); }
+
+        /* Hover Effects */
+        .hover-text-accent:hover { color: var(--brand-accent); transition: color 0.3s; }
+        .hover-bg-primary:hover { background-color: var(--brand-primary); transition: background 0.3s; }
+        .hover-bg-accent:hover { background-color: var(--brand-accent); transition: background 0.3s; }
+        
+        /* Animações */
+        .fade-in { animation: fadeIn 1.2s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Menu Hambúrguer Overlay */
+        #menu-overlay {
+            transition: transform 0.5s cubic-bezier(0.77,0.2,0.05,1.0);
+            transform: translateX(100%);
+        }
+        #menu-overlay.active {
+            transform: translateX(0);
+        }
+
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Estilo das legendas das fotos */
+        .photo-caption {
+            font-size: 0.875rem;
+            color: #4b5563;
+            margin-top: 0.5rem;
+            font-style: italic;
+            border-left: 3px solid var(--brand-accent);
+            padding-left: 0.5rem;
+        }
+        
+        /* Ajuste para legendas em fundo escuro */
+        .photo-caption-dark {
+            color: #e5e7eb;
+            background: rgba(0,0,0,0.6);
+            padding: 0.5rem;
+            border-left: 3px solid var(--brand-accent);
+        }
+
+        .service-card:hover .overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <!-- Logo Placeholder -->
+                <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl border border-accent">M</div>
+                <span class="text-2xl font-serif font-bold tracking-wider text-primary">MAKENA SPACE</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex space-x-8 items-center font-medium">
+                <a href="#home" class="hover-text-accent transition">Início</a>
+                <a href="#sobre" class="hover-text-accent transition">Sobre</a>
+                <a href="#servicos" class="hover-text-accent transition">Serviços</a>
+                <a href="#formacoes" class="hover-text-accent transition">Formações</a>
+                <a href="#orcamento" class="hover-text-accent transition">Calculadora</a>
+                <a href="#contato" class="bg-primary text-white px-6 py-2 rounded-full hover:opacity-90 transition border border-transparent hover:border-accent">Orçamento</a>
+            </nav>
+
+            <!-- Menu Button -->
+            <button id="menu-btn" class="lg:hidden p-2 text-primary focus:outline-none">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div id="menu-overlay" class="fixed inset-0 bg-primary text-white z-[60] flex flex-col items-center justify-center space-y-8 text-2xl font-serif">
+        <button id="close-menu" class="absolute top-6 right-6 text-white hover-text-accent">
+            <i data-lucide="x" class="w-10 h-10"></i>
+        </button>
+        <a href="#home" class="hover-text-accent transition">Início</a>
+        <a href="#sobre" class="hover-text-accent transition">Sobre Nós</a>
+        <a href="#servicos" class="hover-text-accent transition">Serviços</a>
+        <a href="#formacoes" class="hover-text-accent transition">Cursos & Formações</a>
+        <a href="#orcamento" class="hover-text-accent transition">Calculadora</a>
+        <a href="#contato" class="hover-text-accent transition text-accent border border-accent px-8 py-2">Solicitar Orçamento</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 bg-black/40 z-10"></div>
+        
+        <!-- IMAGEM HERO -->
+        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=1920" 
+             alt="Catering de Luxo Makena Space" 
+             class="absolute inset-0 w-full h-full object-cover">
+        
+        <!-- Legenda Hero -->
+        <div class="absolute bottom-10 right-6 z-20 max-w-xs text-right hidden md:block">
+            <p class="photo-caption-dark text-sm">
+                Ambiente de gala preparado pela equipa Makena para evento corporativo.
+            </p>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-20 text-white">
+            <div class="max-w-3xl fade-in">
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6">Gastronomia que Transforma Momentos</h1>
+                <p class="text-xl md:text-2xl mb-10 text-gray-200">Desde coffee breaks corporativos a banquetes nupciais, entregamos excelência, sabor e sofisticação em cada detalhe.</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#servicos" class="bg-primary border border-accent text-white px-10 py-4 rounded-full text-lg font-bold hover:scale-105 transition-transform text-center shadow-lg">Descubra Nossos Serviços</a>
+                    <a href="#contato" class="border-2 border-white text-white px-10 py-4 rounded-full text-lg font-bold hover:bg-white hover:text-primary transition text-center backdrop-blur-sm">Solicite Orçamento</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Section -->
+    <section id="sobre" class="py-24 bg-light">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-accent font-bold tracking-widest uppercase text-sm">Sobre a Makena Space</span>
+                    <h2 class="text-4xl font-bold mt-4 mb-8 text-primary">Compromisso com a Qualidade e Inovação</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        A Makena Space nasceu da paixão pela arte de servir. Somos referência em soluções gastronómicas e formação técnica, unindo a tradição do bom gosto à modernidade do atendimento personalizado.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+                        <div class="p-6 bg-white rounded-xl shadow-sm border-l-4 border-accent">
+                            <h3 class="font-bold text-xl mb-2 text-primary">Nossa Missão</h3>
+                            <p class="text-gray-500 italic">Oferecer soluções de alta qualidade que atendem empresas e indivíduos com excelência.</p>
+                        </div>
+                        <div class="p-6 bg-white rounded-xl shadow-sm border-l-4 border-accent">
+                            <h3 class="font-bold text-xl mb-2 text-primary">Nossa Visão</h3>
+                            <p class="text-gray-500 italic">Ser a maior referência em formação culinária e catering inovador no mercado.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Imagem Sobre -->
+                <div class="relative group">
+                    <div class="image-container rounded-2xl shadow-2xl relative z-10 bg-white">
+                        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=800" 
+                             alt="Equipa Makena Space" 
+                             class="rounded-t-2xl w-full">
+                        <div class="p-4 bg-white rounded-b-2xl">
+                            <p class="photo-caption">Nossa equipa de chefs e formadores certificados em ação.</p>
+                        </div>
+                    </div>
+                    <!-- Elementos decorativos de fundo com a cor de destaque -->
+                    <div class="absolute -top-6 -right-6 w-32 h-32 bg-accent opacity-10 rounded-full blur-3xl"></div>
+                    <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-primary opacity-10 rounded-full blur-3xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nossos Serviços -->
+    <section id="servicos" class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-4xl font-bold text-primary mb-4">Serviços Especializados</h2>
+                <div class="h-1 w-20 bg-accent mx-auto mb-6"></div>
+                <p class="text-gray-600">Soluções completas desenhadas para superar as expectativas dos paladares mais exigentes.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="service-card group relative h-[450px] overflow-hidden rounded-2xl shadow-lg cursor-pointer bg-black">
+                    <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=600" 
+                         class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-80" 
+                         alt="Catering Corporativo">
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent flex flex-col justify-end p-8 text-white">
+                        <h3 class="text-2xl font-bold mb-2">Catering Corporativo</h3>
+                        <p class="text-xs text-accent mb-2 font-bold uppercase tracking-wider">
+                            Foto: Mesa de Coffee Break Standard
+                        </p>
+                        <p class="text-sm">Logística impecável para empresas de alto padrão, desde reuniões a grandes conferências.</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="service-card group relative h-[450px] overflow-hidden rounded-2xl shadow-lg cursor-pointer bg-black">
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80&w=600" 
+                         class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-80" 
+                         alt="Buffet de Casamentos">
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent flex flex-col justify-end p-8 text-white">
+                        <h3 class="text-2xl font-bold mb-2">Casamentos & Eventos VIP</h3>
+                        <p class="text-xs text-accent mb-2 font-bold uppercase tracking-wider">
+                            Foto: Detalhe de mesa nupcial
+                        </p>
+                        <p class="text-sm">Menus personalizados para o seu grande dia, com atenção a cada detalhe decorativo.</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="service-card group relative h-[450px] overflow-hidden rounded-2xl shadow-lg cursor-pointer bg-black">
+                    <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=600" 
+                         class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-80" 
+                         alt="Refeições Individuais">
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent flex flex-col justify-end p-8 text-white">
+                        <h3 class="text-2xl font-bold mb-2">Singulares & Gourmet</h3>
+                        <p class="text-xs text-accent mb-2 font-bold uppercase tracking-wider">
+                            Foto: Empratamento Gourmet
+                        </p>
+                        <p class="text-sm">Entregas de alto padrão para momentos privados e jantares exclusivos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formações -->
+    <section id="formacoes" class="py-24 bg-primary text-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2">
+                    <span class="text-accent font-bold uppercase tracking-widest text-sm">Academia Makena</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-8 leading-tight">Torne-se um Profissional de Elite na Gastronomia</h2>
+                    <ul class="space-y-6 text-lg">
+                        <li class="flex items-center space-x-4">
+                            <!-- Ícones com fundo accent/20 e texto accent -->
+                            <div class="p-2 rounded-lg bg-white/10 text-accent"><i data-lucide="award"></i></div>
+                            <span>Culinária Internacional e Gourmet</span>
+                        </li>
+                        <li class="flex items-center space-x-4">
+                            <div class="p-2 rounded-lg bg-white/10 text-accent"><i data-lucide="users"></i></div>
+                            <span>Atendimento ao Cliente & Etiqueta de Mesa</span>
+                        </li>
+                        <li class="flex items-center space-x-4">
+                            <div class="p-2 rounded-lg bg-white/10 text-accent"><i data-lucide="glass-water"></i></div>
+                            <span>Bar e Coquetelaria Profissional</span>
+                        </li>
+                    </ul>
+                    <button class="mt-12 bg-accent text-primary px-10 py-4 rounded-full font-bold hover:bg-white transition shadow-xl">Ver Agenda de Cursos</button>
+                </div>
+                <div class="lg:w-1/2 grid grid-cols-2 gap-4">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?auto=format&fit=crop&q=80&w=400" 
+                             class="rounded-xl shadow-lg mt-8 w-full" 
+                             alt="Curso Culinária">
+                        <!-- Legenda Formação 1 -->
+                        <p class="text-sm text-gray-300 mt-2 italic border-l-2 border-accent pl-2">
+                            Aula prática de Técnicas de Cozinha (Turma 2024).
+                        </p>
+                    </div>
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&q=80&w=400" 
+                             class="rounded-xl shadow-lg w-full" 
+                             alt="Curso Bar">
+                        <!-- Legenda Formação 2 -->
+                        <p class="text-sm text-gray-300 mt-2 italic border-l-2 border-accent pl-2">
+                            Formação de Bar e Mixologia: Alunos a prepararem cocktails.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculadora de Orçamento -->
+    <section id="orcamento" class="py-24 bg-light">
+        <div class="container mx-auto px-6">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-16 max-w-4xl mx-auto border border-gray-100">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-primary">Estimativa de Orçamento</h2>
+                    <p class="text-gray-500 mt-2">Simule rapidamente o valor do seu evento com os nossos serviços.</p>
+                </div>
+                
+                <form id="calc-form" class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2 uppercase">Tipo de Serviço</label>
+                        <select id="event-type" class="w-full p-4 border rounded-xl bg-gray-50 focus:ring-2 focus:ring-purple-400 outline-none">
+                            <option value="5000">Chef do Dia</option>
+                            <option value="3500">Coffee Break Corporativo</option>
+                            <option value="2500">Refeições Diárias (Almoços)</option>
+                            <option value="15000">Confeição de Alimentos por Cuba</option>
+                            <option value="6000">Festas Empresariais / Finais de Ano</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2 uppercase">Nº de Pessoas / Quantidade</label>
+                        <input type="number" id="guests" value="50" min="1" class="w-full p-4 border rounded-xl bg-gray-50 focus:ring-2 focus:ring-purple-400 outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <div class="bg-primary/5 p-8 rounded-2xl flex flex-col md:flex-row justify-between items-center border border-accent/20">
+                            <span class="text-xl font-medium text-gray-600">Estimativa Aproximada:</span>
+                            <span id="total-price" class="text-4xl font-bold text-primary mt-4 md:mt-0 font-serif">Kz 250.000,00</span>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-2 text-center">*Valores meramente estimativos. Solicite um orçamento oficial para valores exatos.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria de Portfólio -->
+    <section class="py-24">
+        <div class="container mx-auto px-6">
+            <h2 class="text-center text-4xl font-bold text-primary mb-16">Momentos Makena Space</h2>
+            <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-8">
+                
+                <!-- Galeria Item 1 -->
+                <div class="image-container bg-light p-2 rounded-xl shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=400" class="rounded-lg w-full" alt="Evento 1">
+                    <p class="photo-caption">Serviços de coffeebreak corporativo para a empresa X.</p>
+                </div>
+
+                <!-- Galeria Item 2 -->
+                <div class="image-container bg-light p-2 rounded-xl shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1530103043960-ef38714abb15?auto=format&fit=crop&q=80&w=400" class="rounded-lg w-full" alt="Evento 2">
+                    <p class="photo-caption">Mesa de boas-vindas em casamento ao ar livre.</p>
+                </div>
+
+                <!-- Galeria Item 3 -->
+                <div class="image-container bg-light p-2 rounded-xl shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&q=80&w=400" class="rounded-lg w-full" alt="Evento 3">
+                    <p class="photo-caption">Formação de mesa e bar com os alunos da turma avançada.</p>
+                </div>
+
+                <!-- Galeria Item 4 -->
+                <div class="image-container bg-light p-2 rounded-xl shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=400" class="rounded-lg w-full" alt="Evento 4">
+                    <p class="photo-caption">Detalhe do serviço de vinhos em jantar de gala.</p>
+                </div>
+
+                <!-- Galeria Item 5 -->
+                <div class="image-container bg-light p-2 rounded-xl shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&q=80&w=400" class="rounded-lg w-full" alt="Evento 5">
+                    <p class="photo-caption">Buffet de sobremesas finas (Evento Particular).</p>
+                </div>
+
+                <!-- Galeria Item 6 -->
+                <div class="image-container bg-light p-2 rounded-xl shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&q=80&w=400" class="rounded-lg w-full" alt="Evento 6">
+                    <p class="photo-caption">Workshop de empratamento para cozinheiros.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="py-24 relative bg-primary text-white">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-8">Vamos Criar um Evento Inesquecível?</h2>
+                    <p class="text-xl opacity-80 mb-12">Nossa equipa está pronta para desenhar uma experiência única para si.</p>
+                    <div class="space-y-6">
+                        <!-- Telefone / WhatsApp -->
+                        <div class="flex items-center space-x-4">
+                            <i data-lucide="phone" class="text-accent"></i>
+                            <a href="https://wa.me/244945944795" target="_blank" class="hover-text-accent transition">
+                                +244 945 944 795
+                            </a>
+                        </div>
+                        <!-- E-mail -->
+                        <div class="flex items-center space-x-4">
+                            <i data-lucide="mail" class="text-accent"></i>
+                            <a href="mailto:makenaespaco21@gmail.com" class="hover-text-accent transition">
+                                makenaespaco21@gmail.com
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-8 text-gray-800 shadow-2xl">
+                    <!-- 
+                        FORMULÁRIO MODIFICADO: CAPTCHA REATIVADO
+                        Removi o campo hidden _captcha=false para forçar a verificação humana.
+                        Isso garante que o FormSubmit processe o envio corretamente.
+                    -->
+                    <form action="https://formsubmit.co/makenaespaco21@gmail.com" method="POST" class="space-y-4">
+                        <!-- Redirecionamento de volta para o site após envio -->
+                        <input type="hidden" name="_next" value="https://makenaspace.com/#home"> 
+                        <!-- 
+                             NOTA: Se o site ainda não estiver publicado em makenaspace.com, 
+                             remova a linha acima ou o redirecionamento pode falhar. 
+                             Em alternativa, use apenas name="_next" value="#"
+                        -->
+
+                        <!-- Assunto do Email -->
+                        <input type="hidden" name="_subject" value="Nova Solicitação via Site Makena Space">
+                        
+                        <!-- Anti-Spam Honeypot (Campo invisível que robôs preenchem e são bloqueados) -->
+                        <input type="text" name="_honey" style="display:none">
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="text" name="nome" placeholder="Seu Nome" required class="w-full p-4 border rounded-xl outline-none focus:border-accent">
+                            <input type="email" name="email" placeholder="E-mail" required class="w-full p-4 border rounded-xl outline-none focus:border-accent">
+                        </div>
+                        <textarea name="mensagem" rows="4" placeholder="Detalhes do seu pedido..." required class="w-full p-4 border rounded-xl outline-none focus:border-accent"></textarea>
+                        <button type="submit" class="w-full bg-primary text-white font-bold py-4 rounded-xl hover:bg-accent hover:text-primary transition">Enviar Solicitação</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-10 border-t border-gray-800">
+        <div class="container mx-auto px-6 text-center text-gray-500 text-sm">
+            <p>&copy; 2024 Makena Space. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/244945944795" target="_blank" class="fixed bottom-6 right-6 bg-accent text-primary p-4 rounded-full shadow-2xl hover:scale-110 transition-transform z-40 flex items-center gap-2 font-bold">
+        <i data-lucide="message-circle" class="w-8 h-8"></i>
+        <span class="hidden md:inline">Fale Connosco</span>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+
+        // Menu Hambúrguer Logica
+        const menuBtn = document.getElementById('menu-btn');
+        const closeMenu = document.getElementById('close-menu');
+        const overlay = document.getElementById('menu-overlay');
+
+        menuBtn.addEventListener('click', () => overlay.classList.add('active'));
+        closeMenu.addEventListener('click', () => overlay.classList.remove('active'));
+        overlay.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => overlay.classList.remove('active'));
+        });
+
+        // Calculadora de Orçamento Simples
+        const calcForm = document.getElementById('calc-form');
+        const eventType = document.getElementById('event-type');
+        const guests = document.getElementById('guests');
+        const totalPriceEl = document.getElementById('total-price');
+
+        function calculate() {
+            if (!eventType || !guests || !totalPriceEl) return;
+            const basePrice = parseInt(eventType.value);
+            const numGuests = parseInt(guests.value) || 0;
+            const total = basePrice * numGuests;
+            
+            totalPriceEl.textContent = 'Kz ' + total.toLocaleString('pt-PT', {minimumFractionDigits: 2});
+        }
+
+        if (calcForm) {
+            calcForm.addEventListener('input', calculate);
+            calculate();
+        }
+    </script>
+</body>
+</html>
